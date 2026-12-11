@@ -1,0 +1,36 @@
+# Secrets
+census_key.txt
+*.key
+.env
+
+# ArcGIS Pro project files and geodatabases
+*.gdb/
+*.aprx
+*.atbx
+*.ppkx
+*.lock
+*.sd
+*.sddraft
+*.sde
+.backups/
+GPLog/
+Index/
+ImportLog/
+
+# Large source data (download it yourself; see README)
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.shp.xml
+bans_review.xlsx.bak
+
+# Notebook and OS clutter
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+Thumbs.db
+~$*
