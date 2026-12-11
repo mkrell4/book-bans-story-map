@@ -1,8 +1,8 @@
 # Book Bans on the Map: The Districts Behind the Numbers
 
-**Story map:** [ADD YOUR STORY MAP LINK HERE]
+**Story map:** [https://storymaps.arcgis.com/stories/c35d0186af4844189690e187b9e4cb9c]
 
-This project maps documented school book bans in 22 US states during the 2024-25 school year and asks what the districts with bans look like demographically. It uses ArcGIS Pro (Python notebook), the Census Data API, and ArcGIS Online. The story map presents the results. This repository holds the code and the tables behind it.
+This project maps school book bans during the 2024-25 school year and the corresponding districts' demographics. It uses ArcGIS Pro (Jupyter notebook), the Census Data API, and ArcGIS Online. The story map presents the results. This repository holds the code and the associated tables.
 
 ## Overview
 
@@ -20,7 +20,7 @@ The code is in two notebooks, run in order: `01_prepare_ban_data.ipynb` (distric
 
 | Data | Source |
 |---|---|
-| Book bans, 2024-25 | [ADD DATASET NAME, PUBLISHER AND LINK]. Transcribed by hand from the source's Airtable into a spreadsheet, one row per district (State, District, Number of Books Banned 2024-25). |
+| Book bans, 2024-25 | [PEN America Index of School Book Bans - 2024-25: District Level Index](https://pen.org/book-bans/pen-america-index-of-school-book-bans-2024-2025/). Transcribed by hand from the source's Airtable into a spreadsheet, one row per district (State, District, Number of Books Banned 2024-25). |
 | School district boundaries, SY 2024-25 | [NCES EDGE school district boundaries](https://nces.ed.gov/programs/edge/geographic/districtboundaries) (also on [Data.gov](https://catalog.data.gov/dataset/school-district-composites-sy-2024-25-tl-25)) |
 | Demographics | [American Community Survey 5-year estimates, 2020-2024](https://www.census.gov/data/developers/data-sets/acs-5year/2024.html), via the Census Data API. Geography changes: [2024 table and geography changes](https://cdn.www.census.gov/programs-surveys/acs/technical-documentation/table-and-geography-changes/2024/5-year.html) |
 | State outlines | Esri Living Atlas, USA States Generalized Boundaries |
@@ -31,19 +31,19 @@ ACS tables used: B19013 (median household income), B15003 (educational attainmen
 
 ## Methods in brief
 
-- **Joining.** Ban-table district names rarely match official names, so each was matched to an NCES district ID within its own state using fuzzy name matching, then checked by hand. Joins use the 7-character NCES ID, not the name, because district names repeat (Texas has two Highland Park ISDs) and rarely match official names.
+- **Joining.** Ban-table district names don't always match official district names, so each was matched to an NCES district ID within its own state using fuzzy name matching, then checked by hand. Joins use the 7-character NCES ID, not the name, because district names repeat (Texas has two Highland Park ISDs) and rarely match official names.
 - **Bans per 1,000 residents.** Books banned divided by district population, times 1,000. This puts small and large districts on one scale.
 - **High-rate districts.** Among districts with a documented ban and at least 5,000 residents, the top quartile by bans per 1,000. In the focus states the cutoff is set within each state. In the 22-state comparison it is one national cutoff.
 - **State averages.** Population-weighted averages over every district in the state, including districts with no documented ban.
 - **Pooled comparison.** Each district's value minus its own state's average, grouped as high-rate, other ban districts, and no recorded ban. Medians are reported because a few unusual districts pull the means.
-- **"Not white non-Hispanic"** means residents who are not both white and non-Hispanic: Hispanic residents plus residents of any other racial group.
+- **"Not white non-Hispanic"** means residents who are not both white and non-Hispanic: Hispanic residents plus residents of any other racial group. Labeled as "Residents of Color" in the tables. 
 - **Placeholders.** Census "School District Not Defined" polygons (ID ending in `99997`) are excluded.
 
 ## Main findings
 
 Medians of each district's difference from its state average (full tables in `outputs/`):
 
-| Group | Districts | Median income | Bachelor's degree or higher | Not white non-Hispanic |
+| Group | Districts | Median income | Bachelor's degree or higher | Residents of color |
 |---|---|---|---|---|
 | High-rate | 22 | +$10,266 | +0.1 points | -10.9 points |
 | Other ban districts | 64 | +$2,176 | +2.0 points | -10.4 points |
@@ -58,7 +58,7 @@ Districts with documented bans tended to have higher incomes than their state av
 - These are district-level associations. They do not describe individuals or show cause.
 - ACS 2020-2024 averages overlap the 2024-25 ban year but do not match it exactly. ACS estimates for small districts are imprecise, and margins of error were not used.
 - The Tennessee and Texas high-rate groups have two districts each, so they are case profiles, not statistics.
-- Very small districts can have extreme rates. Union County, Florida is one example.
+- Very small districts can have extreme rates (for example, Union County, Florida)
 
 ## Repository contents
 
@@ -86,4 +86,4 @@ Geodatabase outputs are overwritten when the notebooks are rerun, and the match 
 
 ## Credits
 
-Created by Matilda Krell, MS in Library and Information Science, Pratt Institute.
+Created by Matilda Krell, Pratt Institute School of Information.
